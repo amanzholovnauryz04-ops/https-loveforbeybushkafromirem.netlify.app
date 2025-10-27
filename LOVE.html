@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для моей любимой бейбушке 💞</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #fff0f5;
+      color: #4a2c2a;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #ffc0cb, #ffe4e1);
+      animation: fadeIn 2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      font-size: 1.2em;
+      color: #5a3e3e;
+      margin-bottom: 20px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .photo-gallery img,
+    .video-gallery video {
+      width: 80%;
+      border-radius: 15px;
+      margin: 10px 10%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    button {
+      background-color: #ff6f91;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff3b6e;
+    }
+
+    .volume-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      width: 150px;
+      height: 6px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #ff6f91, #ffb6c1);
+      outline: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 8px rgba(255, 105, 180, 0.5);
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ff3b6e;
+      cursor: pointer;
+    }
+
+    .volume-icon {
+      font-size: 1.5em;
+      color: #ff3b6e;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 1.1em;
+      color: #5a3e3e;
+      background-color: #ffe4e1;
+      border-top: 2px solid #ffb6c1;
+      animation: fadeIn 2s ease;
+    }
+
+    .music-genre h3 { color: #ff3b6e; }
+    ul { list-style-type: "🎧 "; margin-left: 20px; line-height: 1.6; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .final-message {
+      background: linear-gradient(135deg, #ffe4ec, #fff0f6);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+      line-height: 1.7;
+      font-size: 1.05em;
+      animation: fadeIn 2s ease;
+    }
+    .final-message h2 {
+      color: #ff3b6e;
+      text-align: center;
+      font-size: 1.8em;
+    }
+    .final-message strong { color: #d63384; }
+    .final-message h3 { color: #ff4b7d; text-align: center; font-size: 1.4em; }
+
+    .hearts, .phrases {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      width: 22px;
+      height: 20px;
+      background-color: pink;
+      transform: rotate(45deg);
+      animation: fall 7s linear infinite;
+      opacity: 0.8;
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 20px;
+      background-color: inherit;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .phrase {
+      position: absolute;
+      font-size: 1em;
+      opacity: 0.8;
+      animation: floatText 6s linear forwards;
+      font-weight: 600;
+      text-shadow: 0 0 4px rgba(255, 182, 193, 0.8);
+    }
+    @keyframes floatText {
+      0% { transform: translateY(100vh); opacity: 0; }
+      30%, 70% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="phrases" id="phrases"></div>
+
+  <header>
+    <h1>Для моей любимой бейбушке 💞</h1>
+    <p class="subtitle">Этот сайт — частичка моего сердца, только для тебя 💖</p>
+    <button onclick="toggleMusic()">🎵 Включить музыку</button>
+    <div class="volume-container">
+      <span class="volume-icon">💗</span>
+      <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="1"/>
+    </div>
+  </header>
+
+  <audio id="bg-music" loop>
+    <source src="./music/love.mp3" type="audio/mpeg" />
+    Ваш браузер не поддерживает аудио.
+  </audio>
+
+  <section class="photo-gallery">
+    <h2>Наши моменты 📸</h2>
+    <script>
+      for (let i = 1; i <= 10; i++) {
+        document.write(`<img src="images/photo${i}.jpg" alt="Фото ${i}">`);
+      }
+    </script>
+  </section>
+
+  <section class="video-gallery">
+    <h2>Наши видео 🎬</h2>
+    <div><video controls src="videos/video1.mp4"></video><p>Тут мы на работе, потихоньку привыкаю к твоим прекрасным и рандомным блогам❤️</p></div>
+    <div><video controls src="videos/video2.mp4"></video><p>Так же обожаю твои глаза и манеры❤️...</p></div>
+    <div><video controls src="videos/video3.mp4"></video><p>А тут мы переходили дорогу спеша, но не спеша...</p></div>
+    <div><video controls src="videos/video4.mp4"></video><p>Тут ты выручила меня❤️...</p></div>
+    <div><video controls src="videos/video5.mp4"></video><p>И вот мы едем на такси...</p></div>
+    <div><video controls src="videos/video6.mp4"></video><p>А тута мы мерим очки мамы...</p></div>
+    <div><video controls src="videos/video7.mp4"></video><p>Тут мы на долгожданном концерте...</p></div>
+  </section>
+
+  <section class="music-top">
+    <h2>Её мини-топ 5 жанров музыки 🎶</h2>
+    <div class="music-genre">
+      <h3>1. Рэпчик</h3>
+      <p>От души, с ритмом, с настроением 🔥</p>
+      <ul>
+        <li>Miyagi — I Got Love</li>
+        <li>Xcho — Баллада</li>
+        <li>HOMIE — Лето</li>
+        <li>BTS — MIC Drop</li>
+        <li>Santiz — T.G.G.</li>
+      </ul>
+    </div>
+    <div class="music-genre">
+      <h3>2. Качающие латинские песни 💃</h3>
+      <p>Разные совсем, в основном испанские ☀️🔥</p>
+      <ul>
+        <li>Enrique Iglesias — Bailando</li>
+        <li>Maluma — Felices los 4</li>
+      </ul>
+    </div>
+    <div class="music-genre">
+      <h3>3. Песни про любовь, поп и прочее 💖</h3>
+      <ul>
+        <li>BTS — My Universe</li>
+        <li>BTS — Butter</li>
+        <li>BTS — Euphoria</li>
+      </ul>
+    </div>
+    <div class="music-genre">
+      <h3>4. Лютые фанки (фонки) 🚗💨</h3>
+      <ul>
+        <li>Mega do VG — DJ Erik JP, DJ DR feat. MC Menor da VG</li>
+        <li>El Alfa "El Jefe" — Ma Ni**</li>
+      </ul>
+    </div>
+    <div class="music-genre">
+      <h3>5. Мои версии разных песен 😎</h3>
+      <p>Без комментариев 😂😂😂 (но с душой, как всегда ❤️)</p>
+    </div>
+  </section>
+
+  <!-- ❤️ Твой финальный раздел -->
+  <section class="final-message">
+    <h2>Моей самой прекрасной 💖</h2>
+    <p>
+      Родная, ты — самое необыкновенное чудо, что случилось в моей жизни.  
+      Ты красивая не только внешне, но и душой — добрая, заботливая, умная и удивительно чувствительная.  
+      Ты умеешь любить по-настоящему, остро, глубоко и искренне.  
+      В тебе удивительно сочетаются нежность и сила, милость и загадка, спокойствие и огонь.  
+    </p>
+
+    <p>
+      Мы с тобой часто ссоримся — иногда сильно, иногда по пустякам.  
+      Но каждый раз, несмотря на всё, мы находим путь друг к другу.  
+      И, как бы ни было сложно, я знаю: мы всегда останемся рядом.  
+      Ведь между нами не просто чувства — между нами понимание, поддержка и то, что словами не выразить.  
+    </p>
+
+    <p>
+      Есть дни, когда мы смеёмся до слёз, когда мир вокруг будто растворяется,  
+      остаются только ты и я, наши взгляды и наше счастье.  
+      Даже в те моменты, когда всё кажется трудным — ты умеешь подарить свет и тепло.  
+    </p>
+
+    <p>
+      Мы проводим много времени в офисе, где не всегда приятно и интересно.  
+      Но именно ты делаешь это место живым — своей улыбкой, вниманием,  
+      поддержкой и просто тем, что ты рядом.  
+      Спасибо тебе за то, что помогаешь мне в работе, вдохновляешь и не даёшь опускать руки.  
+    </p>
+
+    <p>
+      А как же ты готовишь… 💫  
+      Я до сих пор не встречал ничего вкуснее — ни твоих супов, ни куриных ножек (тот самый Казан-кебаб 😋),  
+      ни рамена, ни даже простого завтрака.  
+      В каждом твоём блюде — частичка твоей души, твоей любви, твоего тепла.  
+    </p>
+
+    <p>
+      Мы оба ревнивые — может, даже слишком 😅  
+      Из-за этого бывают недопонимания, но, несмотря на всё,  
+      мы снова находим путь друг к другу.  
+      И в этом, наверное, и есть наша сила — уметь любить, уметь прощать, уметь быть вместе.  
+    </p>
+
+    <p>
+      А как ты танцуешь... 💃  
+      Я могу смотреть на это вечно.  
+      Каждый твой шаг, каждое движение, каждая улыбка в такт музыке —  
+      просто завораживает.  
+      Ты будто создана для танца, для музыки, для жизни.  
+    </p>
+
+    <p>
+      И твой музыкальный вкус — он безупречен.  
+      Я полностью доверяю тебе в этом.  
+      Куда бы мы ни ехали, если музыку выбираешь ты — я уверен, она будет идеальной.  
+      В каждой песне, которую ты включаешь, есть что-то, что делает меня счастливее.  
+    </p>
+
+    <p>
+      И знаешь... <strong>Хоть в конце мы оба умрём, но не наша любовь.</strong> ❤️  
+      Потому что она живёт в каждом взгляде, в каждом прикосновении,  
+      в каждом нашем дне и воспоминании.  
+    </p>
+
+    <p>
+      С днём рождения, моя родная, мой человек, моя вселенная.  
+      Пусть в твоей жизни будет столько же тепла, сколько ты даришь мне каждый день.  
+      Я хочу, чтобы ты всегда улыбалась, всегда чувствовала себя любимой  
+      и знала, что я рядом — навсегда.  
+    </p>
+
+    <h3 style="text-align:center; margin-top:40px;">С любовью, Ирем 💗</h3>
+  </section>
+
+  <footer>
+    <p>Ты — лучшее, что со мной случалось. Спасибо, что ты есть 💗</p>
+  </footer>
+
+  <script>
+    const audio = document.getElementById("bg-music");
+    const volumeSlider = document.getElementById("volume-slider");
+    let isPlaying = false;
+    function toggleMusic() { isPlaying ? audio.pause() : audio.play(); isPlaying = !isPlaying; }
+    volumeSlider.addEventListener("input", e => audio.volume = e.target.value);
+
+    const heartsContainer = document.getElementById("hearts");
+    const colors = ["#ff7eb9", "#ffb6c1", "#ff8fa3", "#ffd1dc"];
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }, 400);
+
+    const phrasesContainer = document.getElementById("phrases");
+    const phrases = ["жанымкам", "люблю", "целую", "от Ирема", "моя", "сладкая"];
+    const phraseColors = ["#ff6f91", "#ffb6c1", "#ff8fa3", "#ff7eb9", "#ff69b4"];
+    setInterval(() => {
+      const phrase = document.createElement("div");
+      phrase.classList.add("phrase");
+      phrase.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+      phrase.style.color = phraseColors[Math.floor(Math.random() * phraseColors.length)];
+      phrase.style.left = Math.random() * 90 + "vw";
+      phrase.style.fontSize = 0.9 + Math.random() * 0.4 + "em";
+      phrasesContainer.appendChild(phrase);
+      setTimeout(() => phrase.remove(), 6000);
+    }, 1200);
+  </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для моей любимой бейбушке 💞</title>
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --card:#fff;
+      --accent1:#ff7eb9;
+      --accent2:#ffb6c1;
+      --accent3:#ffd1a9;
+      --text:#3b2b2b;
+      --muted:#7a5b5b;
+      --glow: 0 10px 40px rgba(255,150,180,0.18);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, 'Segoe UI', Roboto, Arial; background:linear-gradient(180deg,var(--bg),#fff);color:var(--text);overflow-x:hidden}
+    header{padding:40px 20px;text-align:center;background:linear-gradient(135deg,var(--accent2),#ffeef3);position:relative}
+    h1{font-size:2.1rem;margin:0 0 6px}
+    .subtitle{color:var(--muted);margin:6px 0 12px}
+    .controls{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+    .btn{background:linear-gradient(90deg,var(--accent1),#ff90b5);color:#fff;border:none;padding:10px 16px;border-radius:12px;cursor:pointer;box-shadow:var(--glow)}
+
+    .volume-wrap{display:flex;align-items:center;gap:10px}
+    .vol-icon{font-size:1.4rem}
+    input[type=range]{-webkit-appearance:none;width:160px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--accent1),var(--accent2));outline:none;box-shadow:0 6px 18px rgba(255,150,180,0.12);transition:transform .25s}
+    input[type=range]:active{transform:scale(1.03)}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #ff6f91;box-shadow:0 4px 12px rgba(255,110,140,0.25);cursor:pointer}
+
+    main{max-width:980px;margin:24px auto;padding:0 18px}
+    section{background:var(--card);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 6px 22px rgba(0,0,0,0.04)}
+
+    /* photos layout */
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .single img{width:100%;border-radius:12px;display:block;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .grid-2 img,.grid-3 img{width:100%;height:auto;border-radius:12px;display:block;object-fit:cover}
+
+    /* videos */
+    .video-block{margin-bottom:18px}
+    video{width:100%;border-radius:12px;background:#000;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+    .caption{margin-top:8px;color:var(--text);font-weight:600;text-align:left}
+    .caption .mini-heart{display:inline-block;margin-left:8px;transform-origin:center;animation:pulse 1.6s infinite}
+
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+    /* hearts and phrases */
+    .effects{position:fixed;inset:0;pointer-events:none;z-index:2}
+    .heart{position:absolute;width:26px;height:24px;background:var(--accent1);border-radius:50% 50% 0 0;transform:translateY(0);}
+    /* proper heart shape using pseudo-elements */
+    .heart::before,.heart::after{content:'';position:absolute;width:18px;height:18px;background:inherit;border-radius:50%}
+    .heart::before{left:0;top:-9px}
+    .heart::after{right:0;top:-9px}
+    .heart{transform-origin:center bottom;}
+    @keyframes rise{0%{transform:translateY(100vh) scale(0.9);opacity:0}8%{opacity:1}100%{transform:translateY(-20vh) scale(1.05);opacity:0}}
+
+    .phrase{position:absolute;font-weight:700;opacity:0.95;font-size:0.95rem;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.06))}
+    @keyframes floatText{0%{transform:translateY(100vh);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(-12vh);opacity:0}}
+
+    /* final signature */
+    .signature{display:block;text-align:center;padding:18px;color:#6b3a4a;font-weight:700;opacity:0}
+    .glow{background:radial-gradient(circle at 50% 50%, rgba(255,175,200,0.22), rgba(255,200,150,0.06));padding:12px;border-radius:12px;display:inline-block}
+
+    /* responsive */
+    @media(max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}; .grid-2{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){h1{font-size:1.6rem} input[type=range]{width:120px}}
+  </style>
+</head>
+<body>
+
+  <div class="effects" id="effects"></div>
+
+  <header>
+    <h1>Для моей любимой бейбушке 💞</h1>
+    <div class="subtitle">Маленький приватный остров наших воспоминаний — музыка, фото и видео только для тебя.</div>
+    <div class="controls">
+      <button id="playBtn" class="btn">▶️ Запустить музыку</button>
+      <div class="volume-wrap" aria-hidden="false">
+        <div class="vol-icon">💗</div>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="1">
+      </div>
+    </div>
+  </header>
+
+  <audio id="bg" loop preload="auto">
+    <source src="music/love.mp3" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <section>
+      <h2>Наши моменты 📸</h2>
+      <div class="grid-2">
+        <div class="single"><img src="images/1.jpg" alt="Фото 1"></div>
+        <div class="single"><img src="images/2.jpg" alt="Фото 2"></div>
+      </div>
+      <div class="single" style="margin-top:12px"><img src="images/3.jpg" alt="Фото 3"></div>
+      <div class="grid-3" style="margin-top:12px">
+        <img src="images/4.jpg" alt="Фото 4">
+        <img src="images/5.jpg" alt="Фото 5">
+        <img src="images/6.jpg" alt="Фото 6">
+      </div>
+      <div class="single" style="margin-top:12px"><img src="images/7.jpg" alt="Фото 7"></div>
+      <div class="single" style="margin-top:12px"><img src="images/8.jpg" alt="Фото 8"></div>
+    </section>
+
+    <section>
+      <h2>Наши видео 🎬</h2>
+
+      <div class="video-block">
+        <video controls src="videos/1.mp4"></video>
+        <div class="caption" style="margin-left:6px">Тут мы на работе, потихоньку привыкаю к твоим прекрасным и рандомным блогам❤️ <span class="mini-heart">❤️</span></div>
+      </div>
+
+      <div class="video-block">
+        <video controls src="videos/2.mp4"></video>
+        <div class="caption" style="margin-left:6px">Так же обожаю твои глаза и манеры❤️, иногда смущаюсь сильно, что заметно на видео, слегка "обижена" даже обижаешься мило, ты мне очень нравишься всем❤️ <span class="mini-heart">❤️</span></div>
+      </div>
+
+      <div class="video-block">
+        <video controls src="videos/3.mp4"></video>
+        <div class="caption" style="margin-left:6px">А тут мы переходили дорогу спеша, но не спеша мы хотели порадоваться и запечатлить момент, где нам понравились деревья которые выглядят как &quot;Сакура&quot;❤️, и в том моменте я понял, что, не смотря на то, что время и так останавливается с тобой, ты способна ее остановить ещё ради наших воспомнинаии❤️ <span class="mini-heart">❤️</span></div>
+      </div>
+
+      <div class="video-block">
+        <video controls src="videos/4.mp4"></video>
+        <div class="caption" style="margin-left:6px">Тут ты выручила меня❤️, когда я думал над подарком маме на день её рождения, и на видео я понимаю, что на некоторое время перестал тебя радовать и смущенно "перецеловал" тебя и быстро ушел с кадра💔 <span class="mini-heart">❤️</span></div>
+      </div>
+
+      <div class="video-block">
+        <video controls src="videos/5.mp4"></video>
+        <div class="caption" style="margin-left:6px">И вот мы едем на такси, как обычно выглядишь прекрасно, и легкий ветерок в салоне машины мягко треплют твои самые красивые волосы влюбляя меня в тебя еще больше и больше❤️ <span class="mini-heart">❤️</span></div>
+      </div>
+
+      <div class="video-block">
+        <video controls src="videos/6.mp4"></video>
+        <div class="caption" style="margin-left:6px">А тута мы мерим очки мамы, мы всегда не стеснялись дурачиться друг с другом давая только искренние эмоции❤️ <span class="mini-heart">❤️</span></div>
+      </div>
+
+    </section>
+
+    <section>
+      <h2>Наша история 📖</h2>
+      <p style="line-height:1.5">Здесь ты можешь дописать вашу историю — как вы встретились, что для тебя важно, и почему она — та, ради которой стоит создавать такие маленькие миры.</p>
+    </section>
+
+    <section style="text-align:center">
+      <div class="glow"><span class="signature" id="signature">С любовью, от Ирема 💌</span></div>
+    </section>
+
+  </main>
+
+  <script>
+    const audio = document.getElementById('bg');
+    const playBtn = document.getElementById('playBtn');
+    const volume = document.getElementById('volume');
+    const effects = document.getElementById('effects');
+    const phrases = ['жанымкам','люблю','целую','от Ирема'];
+    const phraseColors = ['#ff6f91','#ffb6c1','#ff8fa3','#ffd1a9'];
+
+    // попытка автопуска: включаем тихо, пытаемся снять блокировку
+    function tryAutoplay(){
+      audio.volume = parseFloat(volume.value);
+      const playPromise = audio.play();
+      if(playPromise !== undefined){
+        playPromise.then(()=>{
+          // autoplay успешен
+          playBtn.textContent = '⏸ Пауза музыку';
+        }).catch(()=>{
+          // autoplay заблокирован — показываем подсказку
+          showEnableSoundToast();
+        });
+      }
+    }
+
+    // если пользователь нажал кнопку — проигрываем/пауза
+    playBtn.addEventListener('click', ()=>{
+      if(audio.paused){
+        audio.play().catch(()=>{});
+        playBtn.textContent = '⏸ Пауза музыку';
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶️ Запустить музыку';
+      }
+    });
+
+    // регулировка громкости
+    volume.addEventListener('input', (e)=>{ audio.volume = e.target.value; });
+
+    // эффект сердечек
+    const heartColors = ['#ff7eb9','#ffb6c1','#ff8fa3','#ffd1a9'];
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = 18 + Math.random()*16; // 18-34
+      h.style.width = size + 'px';
+      h.style.height = (size*0.9) + 'px';
+      const color = heartColors[Math.floor(Math.random()*heartColors.length)];
+      h.style.background = color;
+      h.style.left = Math.random()*95 + 'vw';
+      h.style.top = (Math.random()*20 - 5) + 'vh';
+      h.style.opacity = 0.95;
+      const dur = 4500 + Math.random()*4500;
+      h.style.animation = `rise ${dur}ms linear forwards`;
+      // set pseudo-element colors
+      h.style.setProperty('--c', color);
+      effects.appendChild(h);
+      setTimeout(()=>{ h.remove(); }, dur+200);
+    }
+    setInterval(spawnHeart, 600);
+
+    // фразы по бокам (случайно)
+    function spawnPhrase(){
+      const el = document.createElement('div');
+      el.className = 'phrase';
+      const txt = phrases[Math.floor(Math.random()*phrases.length)];
+      el.textContent = txt;
+      const color = phraseColors[Math.floor(Math.random()*phraseColors.length)];
+      el.style.color = color;
+      // 70% по бокам, 30% случайно ближе к центру
+      const r = Math.random();
+      if(r < 0.35) el.style.left = (Math.random()*18) + 'vw';
+      else if(r < 0.7) el.style.left = (80 + Math.random()*16) + 'vw';
+      else el.style.left = (30 + Math.random()*35) + 'vw';
+      // vertical start a bit below viewport to float up
+      el.style.top = (95 + Math.random()*4) + 'vh';
+      el.style.fontSize = (0.9 + Math.random()*0.3) + 'rem';
+      el.style.animation = `floatText ${5200 + Math.random()*1800}ms linear forwards`;
+      effects.appendChild(el);
+      setTimeout(()=> el.remove(), 8000);
+    }
+    setInterval(spawnPhrase, 1100);
+
+    // подписи к видео — пульс сердечка маленького
+    document.querySelectorAll('.mini-heart').forEach(h=>{ h.style.opacity = 0.95; h.style.transition = 'transform .35s'; setInterval(()=>{ h.style.transform = 'scale(1.15)'; setTimeout(()=>h.style.transform='scale(1)',350)},700)});
+
+    // финальная подпись — появление/мерцание/растворение цикл
+    const signature = document.getElementById('signature');
+    function signatureCycle(){
+      signature.style.transition = 'opacity 1.2s ease, transform 1.2s ease';
+      signature.style.opacity = 1;
+      signature.style.transform = 'translateY(0)';
+      setTimeout(()=>{ signature.style.opacity = 0.15; signature.style.transform = 'translateY(6px)'; }, 5000);
+      setTimeout(()=>{ signature.style.opacity = 1; signature.style.transform = 'translateY(0)'; }, 10000);
+    }
+    setTimeout(signatureCycle, 800);
+    setInterval(signatureCycle, 14000);
+
+    // toast to enable sound if autoplay blocked
+    function showEnableSoundToast(){
+      const t = document.createElement('div');
+      t.style.position='fixed';t.style.left='50%';t.style.top='18px';t.style.transform='translateX(-50%)';
+      t.style.background='linear-gradient(90deg,#ff7eb9,#ffb6c1)';t.style.color='#fff';t.style.padding='10px 14px';t.style.borderRadius='12px';t.style.boxShadow='0 8px 30px rgba(0,0,0,0.12)';t.style.zIndex=9999;t.style.cursor='pointer';
+      t.textContent='Нажми здесь, чтобы включить музыку';
+      t.addEventListener('click', ()=>{ audio.play().catch(()=>{}); t.remove(); playBtn.textContent = '⏸ Пауза музыку'; });
+      document.body.appendChild(t);
+      setTimeout(()=>{ if(document.body.contains(t)) t.remove(); }, 12000);
+    }
+
+    // попытка автопуска при загрузке
+    window.addEventListener('load', ()=>{ tryAutoplay(); });
+
+  </script>
+</body>
+</html>
